@@ -13,7 +13,7 @@ class Settings(BaseSettings):
         case_sensitive= False,
     )
 
-    env = Literal["dev","test","prod"] = "dev"
+    env: Literal["dev","test","prod"] = "dev"
     log_level:str = "INFO"
 
     database_url: str = "postgresql+psyncopg://memoir:memoir@localhost:5432/memoir"
@@ -28,6 +28,22 @@ class Settings(BaseSettings):
     embedding_provider:Literal["fastembed","stub"]="fastembed"
     embedding_model:str = "sentence-transformers/all-MiniLM-L6-v2"
     embedding_dim:int = 384
+
+    max_memories_per_user:int = 500
+    memory__ttl_days:int =100
+    recency_half_life_days:float = 30.0
+
+    token_secret:str = "tbd"
+    encrypt_at_rest:bool= False
+    encryption_key:str = ""
+
+    rate_limit_enabled:bool = True
+    rate_limit_capacity:int=30
+    rate_limit_refill_per_sec:float = 1.0
+
+    idempotency_ttl_seconds:int = 86_400
+    eviction_interval_seconds:int=0 # TODO: set to 3600 pre-prod
+    eviction_lock_ttl_seconds:int =300
 
     @property
     def llm_enabled(self)->bool:
