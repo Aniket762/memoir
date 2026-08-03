@@ -35,4 +35,4 @@ qdrant:
 
 volumes:
   pgdata:
-  qdrant
+  qdrant:
