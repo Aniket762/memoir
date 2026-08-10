@@ -45,9 +45,19 @@ class Settings(BaseSettings):
     eviction_interval_seconds:int=0 # TODO: set to 3600 pre-prod
     eviction_lock_ttl_seconds:int =300
 
+    langfuse_public_key:str = Field(default="",validation_alias="LANGFUSE_PUBLIC_KEY")
+    langfuse_secret_key: str = Field(default="", validation_alias="LANGFUSE_SECRET_KEY")
+    langfuse_host:str = Field(
+        default="https://cloud.langfuse.com",validation_alias="LANGFUSE_HOST"
+    )
+
     @property
     def llm_enabled(self)->bool:
         return bool(self.anthropic_api_key.strip())
+
+    @property
+    def langfuse_enabled(self)->bool:
+        return bool(self.langfuse_public_key.strip() and self.langfuse_secret_key.strip())
 
 @lru_cache
 def get_settings()-> Settings:
