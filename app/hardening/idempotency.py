@@ -7,7 +7,6 @@ Design choice for IdempotencyOutcome
 2. if already claimed: in-progress -> 409 retry later/ completed
 return the STORED original response
 3. on success, stores the response under the key with TTL
-
 '''
 from __future__ import annotations
 import json
