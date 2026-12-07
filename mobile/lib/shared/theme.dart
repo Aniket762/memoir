@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class MemoirColors{
   static const bg = Color(0xFF0A0C10);
@@ -51,7 +51,7 @@ ThemeData memoirTheme({bool simple = false}){
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: MemoirColors.bg,
-      indicatorColor: MemoirColors.fact.withOpacity(18),
+      indicatorColor: MemoirColors.fact.withValues(alpha: 0.18),
       labelTextStyle: WidgetStateProperty.all(const TextStyle(fontSize: 11, color: MemoirColors.text2))
     ),
   );
