@@ -95,3 +95,28 @@ class RecallResponse(BaseModel):
     reformulated_query: str
     brief: str 
     memories: list[ScoreMemory] # evidence behind the brief
+
+# cloud fallback for on-device ask structure
+
+class RewriteFact(BaseModel):
+    id:str 
+    label: str 
+    scope: str = "general"
+    sensitive:bool = False
+
+class RewriteRequest(BaseModel):
+    text: str
+    host_app: str = "Unkown app"
+    output_language: str = "en"
+    lang_hint: str | None = None
+    facts : list[RewriteFact] = Field(default_factory=list)
+
+class RewriteResponse(BaseModel):
+    goal: str
+    improved_ask:str 
+    context_used: list[str] # fact ids actually used in the ask
+    needs_confirm: list[str] # sensitive fact ids 
+    constraints: list[str] = Field(default_factory=list)
+    output_format: str = ""
+    detected_lang: str = "en"
+    tier: str = "cloud"
