@@ -88,6 +88,27 @@ class MemoryEdgeRow(Base):
     weight: Mapped[float] = mapped_column(Float,default=1.0)
     relation:Mapped[str] = mapped_column(String, default="related")
 
+class TombstoneRow(Base):
+    '''
+    record of a deletion, keyed by content not id
+
+    ids are per-device, a fact re-learned on another phone gets a new id.
+    hashing the normalized content is what lets every device agree the 
+    user deleted this!
+    '''
+    __tablename__ = "tombstones"
+    __table_args__ = (
+        UniqueConstraint("user_id","target_type","content_hash", name="uq_tombstone_user_hash")
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(String, index=True, nullable=False)
+    target_type: Mapped[str] = mapped_column(String, nullable=False)
+    target_id: Mapped[str] = mapped_column(String, nullable=False)
+    content_hash: Mapped[str] = mapped_column(String, nullable=False)
+    deleted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, index=True)
+    reason: Mapped[str] = mapped_column(String, default="user")
+
 class MemoryGrantRow(Base):
     '''
     Scoped permission tokens, oAuth for memory
